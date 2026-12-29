@@ -1,5 +1,9 @@
 # TrustBoundary
 
+[Runtime verification](verification.md) · [192 SQLite operations](reports/enforcement.csv)
+
+Two independent implementations agree on 288 policy checks. Executing the permissions in SQLite shows how correct enforcement can preserve a policy mistake.
+
 **Does moving a reviewer to a new team actually remove their old editing rights?**
 
 In this fictional publishing directory, Ben's role says reviewer. An old group membership still grants editing rights. That single mismatch also breaks the rule that editors must not approve their own work. Four failed checks trace back to three independent configuration choices.

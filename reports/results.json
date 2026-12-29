@@ -556,7 +556,8 @@
           "Kai",
           "approve"
         ]
-      ]
+      ],
+      "sql_verified": 36
     },
     {
       "changes": [
@@ -571,7 +572,8 @@
           "Kai",
           "approve"
         ]
-      ]
+      ],
+      "sql_verified": 36
     },
     {
       "changes": [
@@ -590,7 +592,8 @@
           "Kai",
           "approve"
         ]
-      ]
+      ],
+      "sql_verified": 36
     },
     {
       "changes": [
@@ -602,7 +605,8 @@
           "Kai",
           "approve"
         ]
-      ]
+      ],
+      "sql_verified": 36
     },
     {
       "changes": [
@@ -621,7 +625,8 @@
           "Nia",
           "edit"
         ]
-      ]
+      ],
+      "sql_verified": 36
     },
     {
       "changes": [
@@ -633,7 +638,8 @@
           "Nia",
           "edit"
         ]
-      ]
+      ],
+      "sql_verified": 36
     },
     {
       "changes": [
@@ -649,7 +655,8 @@
           "Ben",
           "edit + approve"
         ]
-      ]
+      ],
+      "sql_verified": 36
     },
     {
       "changes": [
@@ -657,7 +664,8 @@
         "Enforce expiry",
         "Remove stale approval deny"
       ],
-      "remaining": []
+      "remaining": [],
+      "sql_verified": 36
     }
   ],
   "note": "The initial configuration retains an old membership, ignores expiry and denies a required action. A conflict can be a consequence of a single excess grant. Counts are checks, not separate incidents."

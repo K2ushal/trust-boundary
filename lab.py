@@ -6,6 +6,7 @@ from copy import deepcopy
 from collections import deque
 import json
 from present import publish
+from oracle import independent
 
 ROOT = Path(__file__).resolve().parent
 
@@ -82,47 +83,64 @@ def classify(row):
     return "Excess" if row["observed"] else "Missing"
 
 
-def rollout(data):
-    """Apply all subsets of three predeclared corrections, keeping the reference fixed."""
+def configure(data, changes):
+    snap = deepcopy(data)
+    expiry = False
+    for change in changes:
+        kind = change["type"]
+        if kind == "expire":
+            expiry = True
+            continue
+        actor = change["identity"]
+        person = snap["staff"][actor]
+        if kind == "remove_membership":
+            values = person["groups"]
+        elif kind == "remove_deny":
+            values = snap["denies"].get(actor, [])
+        else:
+            raise ValueError("Unknown correction")
+        if change["value"] in values:
+            values.remove(change["value"])
+    return snap, expiry
+
+
+def rollout(data, plan):
+    if len(plan) > 10:
+        raise ValueError("Plan is too large for exhaustive subset analysis")
     outcomes = []
-    for mask in range(8):
-        snap = deepcopy(data)
-        changes = []
-        if mask & 1:
-            snap["staff"]["Ben"]["groups"] = [
-                g for g in snap["staff"]["Ben"]["groups"] if g != "alumni"
-            ]
-            changes.append("Remove old team membership")
-        if mask & 2:
-            changes.append("Enforce expiry")
-        if mask & 4:
-            snap["denies"]["Kai"] = [
-                a for a in snap["denies"].get("Kai", []) if a != "approve"
-            ]
-            changes.append("Remove stale approval deny")
-        decisions = inspect(snap, bool(mask & 2))
+    for mask in range(1 << len(plan)):
+        chosen = [v for i, v in enumerate(plan) if mask & (1 << i)]
+        snap, expiry = configure(data, chosen)
+        decisions = inspect(snap, expiry)
+        if independent(snap, expiry) != {
+            k: (v["expected"], v["observed"]) for k, v in decisions.items()
+        }:
+            raise ValueError("SQL and Python disagree on configuration " + str(mask))
         outstanding = [
             list(k) for k, v in decisions.items() if classify(v) != "Matches"
         ]
-        outcomes.append(dict(changes=changes, remaining=outstanding))
+        outcomes.append(
+            dict(
+                changes=[v["title"] for v in chosen],
+                remaining=outstanding,
+                sql_verified=len(decisions),
+            )
+        )
     return outcomes
 
 
-def experiment(data):
-    # Two controlled configuration snapshots. The role contract stays unchanged.
-    clean = deepcopy(data)
-    clean["staff"]["Ben"]["groups"] = [
-        g for g in clean["staff"]["Ben"]["groups"] if g != "alumni"
-    ]
-    clean["denies"]["Kai"] = [
-        a for a in clean["denies"].get("Kai", []) if a != "approve"
-    ]
+def experiment(data, plan=None):
+    if plan is None:
+        plan = json.loads((ROOT / "changes.json").read_text())
+    combinations = rollout(data, plan)
+    clean, expiry = configure(data, plan)
     before = inspect(data, False)
-    after = inspect(clean, True)
+    after = inspect(clean, expiry)
     rows = []
     for key, old in before.items():
         new = after[key]
-        assert old["expected"] == new["expected"]
+        if old["expected"] != new["expected"]:
+            raise ValueError("Role contract changed")
         name, action = key
         group = "Conflict" if "+" in action and old["observed"] else classify(old)
         rows.append(
@@ -158,7 +176,7 @@ def experiment(data):
         ],
         headings=["Result", "Identity", "Action", "Intended", "Initial", "Retest"],
         rows=rows,
-        rollout=rollout(data),
+        rollout=combinations,
         note="The initial configuration retains an old membership, ignores expiry and denies a required action. A conflict can be a consequence of a single excess grant. Counts are checks, not separate incidents.",
     )
 

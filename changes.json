@@ -1,0 +1,5 @@
+[
+  {"type":"remove_membership","identity":"Ben","value":"alumni","title":"Remove old team membership"},
+  {"type":"expire","title":"Enforce expiry"},
+  {"type":"remove_deny","identity":"Kai","value":"approve","title":"Remove stale approval deny"}
+]
