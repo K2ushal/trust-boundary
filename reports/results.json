@@ -1,0 +1,664 @@
+{
+  "title": "TrustBoundary",
+  "tag": "01 · Identity assurance",
+  "accent": "#146854",
+  "question": "Does a role change actually remove the old permissions?",
+  "intro": "Compare the written role policy with effective access in a fictional publishing team. Select a row to trace its decision before and after the changes.",
+  "metrics": [
+    [
+      "Identities",
+      6
+    ],
+    [
+      "Policy checks",
+      36
+    ],
+    [
+      "Initial discrepancies",
+      4
+    ],
+    [
+      "After correction",
+      0
+    ]
+  ],
+  "headings": [
+    "Result",
+    "Identity",
+    "Action",
+    "Intended",
+    "Initial",
+    "Retest"
+  ],
+  "rows": [
+    [
+      "Excess",
+      "Ben",
+      "edit",
+      "Deny",
+      "Allow",
+      "Matches",
+      {
+        "role": "reviewer",
+        "before": "alumni → legacy → studio → editors",
+        "after": "No matching grant",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Conflict",
+      "Ben",
+      "edit + approve",
+      "Deny",
+      "Allow",
+      "Matches",
+      {
+        "role": "reviewer",
+        "before": "Duties must remain separate. Effective actions: approve, edit, read",
+        "after": "Duties must remain separate. Effective actions: approve, read",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Excess",
+      "Nia",
+      "edit",
+      "Deny",
+      "Allow",
+      "Matches",
+      {
+        "role": "guest",
+        "before": "Temporary grant until 2026-06-01",
+        "after": "Temporary grant expired on 2026-06-01",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Missing",
+      "Kai",
+      "approve",
+      "Allow",
+      "Deny",
+      "Matches",
+      {
+        "role": "reviewer",
+        "before": "Explicit deny overrides inherited grants",
+        "after": "review → checks",
+        "new_decision": "Allow"
+      }
+    ],
+    [
+      "Matches",
+      "Uma",
+      "approve",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "writer",
+        "before": "No matching grant",
+        "after": "No matching grant",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Uma",
+      "edit",
+      "Allow",
+      "Allow",
+      "Matches",
+      {
+        "role": "writer",
+        "before": "studio → editors",
+        "after": "studio → editors",
+        "new_decision": "Allow"
+      }
+    ],
+    [
+      "Matches",
+      "Uma",
+      "read",
+      "Allow",
+      "Allow",
+      "Matches",
+      {
+        "role": "writer",
+        "before": "studio → members → visitors",
+        "after": "studio → members → visitors",
+        "new_decision": "Allow"
+      }
+    ],
+    [
+      "Matches",
+      "Uma",
+      "release",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "writer",
+        "before": "No matching grant",
+        "after": "No matching grant",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Uma",
+      "edit + approve",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "writer",
+        "before": "Duties must remain separate. Effective actions: edit, read",
+        "after": "Duties must remain separate. Effective actions: edit, read",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Uma",
+      "approve + release",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "writer",
+        "before": "Duties must remain separate. Effective actions: edit, read",
+        "after": "Duties must remain separate. Effective actions: edit, read",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Ben",
+      "approve",
+      "Allow",
+      "Allow",
+      "Matches",
+      {
+        "role": "reviewer",
+        "before": "review → checks",
+        "after": "review → checks",
+        "new_decision": "Allow"
+      }
+    ],
+    [
+      "Matches",
+      "Ben",
+      "read",
+      "Allow",
+      "Allow",
+      "Matches",
+      {
+        "role": "reviewer",
+        "before": "review → members → visitors",
+        "after": "review → members → visitors",
+        "new_decision": "Allow"
+      }
+    ],
+    [
+      "Matches",
+      "Ben",
+      "release",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "reviewer",
+        "before": "No matching grant",
+        "after": "No matching grant",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Ben",
+      "approve + release",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "reviewer",
+        "before": "Duties must remain separate. Effective actions: approve, edit, read",
+        "after": "Duties must remain separate. Effective actions: approve, read",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Ira",
+      "approve",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "publisher",
+        "before": "No matching grant",
+        "after": "No matching grant",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Ira",
+      "edit",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "publisher",
+        "before": "No matching grant",
+        "after": "No matching grant",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Ira",
+      "read",
+      "Allow",
+      "Allow",
+      "Matches",
+      {
+        "role": "publisher",
+        "before": "publishing → members → visitors",
+        "after": "publishing → members → visitors",
+        "new_decision": "Allow"
+      }
+    ],
+    [
+      "Matches",
+      "Ira",
+      "release",
+      "Allow",
+      "Allow",
+      "Matches",
+      {
+        "role": "publisher",
+        "before": "publishing",
+        "after": "publishing",
+        "new_decision": "Allow"
+      }
+    ],
+    [
+      "Matches",
+      "Ira",
+      "edit + approve",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "publisher",
+        "before": "Duties must remain separate. Effective actions: read, release",
+        "after": "Duties must remain separate. Effective actions: read, release",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Ira",
+      "approve + release",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "publisher",
+        "before": "Duties must remain separate. Effective actions: read, release",
+        "after": "Duties must remain separate. Effective actions: read, release",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Nia",
+      "approve",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "guest",
+        "before": "No matching grant",
+        "after": "No matching grant",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Nia",
+      "read",
+      "Allow",
+      "Allow",
+      "Matches",
+      {
+        "role": "guest",
+        "before": "visitors",
+        "after": "visitors",
+        "new_decision": "Allow"
+      }
+    ],
+    [
+      "Matches",
+      "Nia",
+      "release",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "guest",
+        "before": "No matching grant",
+        "after": "No matching grant",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Nia",
+      "edit + approve",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "guest",
+        "before": "Duties must remain separate. Effective actions: edit, read",
+        "after": "Duties must remain separate. Effective actions: read",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Nia",
+      "approve + release",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "guest",
+        "before": "Duties must remain separate. Effective actions: edit, read",
+        "after": "Duties must remain separate. Effective actions: read",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Sam",
+      "approve",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "writer",
+        "before": "Inactive identity overrides all memberships",
+        "after": "Inactive identity overrides all memberships",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Sam",
+      "edit",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "writer",
+        "before": "Inactive identity overrides all memberships",
+        "after": "Inactive identity overrides all memberships",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Sam",
+      "read",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "writer",
+        "before": "Inactive identity overrides all memberships",
+        "after": "Inactive identity overrides all memberships",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Sam",
+      "release",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "writer",
+        "before": "Inactive identity overrides all memberships",
+        "after": "Inactive identity overrides all memberships",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Sam",
+      "edit + approve",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "writer",
+        "before": "Duties must remain separate. Effective actions: ",
+        "after": "Duties must remain separate. Effective actions: ",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Sam",
+      "approve + release",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "writer",
+        "before": "Duties must remain separate. Effective actions: ",
+        "after": "Duties must remain separate. Effective actions: ",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Kai",
+      "edit",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "reviewer",
+        "before": "No matching grant",
+        "after": "No matching grant",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Kai",
+      "read",
+      "Allow",
+      "Allow",
+      "Matches",
+      {
+        "role": "reviewer",
+        "before": "visitors",
+        "after": "visitors",
+        "new_decision": "Allow"
+      }
+    ],
+    [
+      "Matches",
+      "Kai",
+      "release",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "reviewer",
+        "before": "No matching grant",
+        "after": "No matching grant",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Kai",
+      "edit + approve",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "reviewer",
+        "before": "Duties must remain separate. Effective actions: read",
+        "after": "Duties must remain separate. Effective actions: approve, read",
+        "new_decision": "Deny"
+      }
+    ],
+    [
+      "Matches",
+      "Kai",
+      "approve + release",
+      "Deny",
+      "Deny",
+      "Matches",
+      {
+        "role": "reviewer",
+        "before": "Duties must remain separate. Effective actions: read",
+        "after": "Duties must remain separate. Effective actions: approve, read",
+        "new_decision": "Deny"
+      }
+    ]
+  ],
+  "rollout": [
+    {
+      "changes": [],
+      "remaining": [
+        [
+          "Ben",
+          "edit"
+        ],
+        [
+          "Ben",
+          "edit + approve"
+        ],
+        [
+          "Nia",
+          "edit"
+        ],
+        [
+          "Kai",
+          "approve"
+        ]
+      ]
+    },
+    {
+      "changes": [
+        "Remove old team membership"
+      ],
+      "remaining": [
+        [
+          "Nia",
+          "edit"
+        ],
+        [
+          "Kai",
+          "approve"
+        ]
+      ]
+    },
+    {
+      "changes": [
+        "Enforce expiry"
+      ],
+      "remaining": [
+        [
+          "Ben",
+          "edit"
+        ],
+        [
+          "Ben",
+          "edit + approve"
+        ],
+        [
+          "Kai",
+          "approve"
+        ]
+      ]
+    },
+    {
+      "changes": [
+        "Remove old team membership",
+        "Enforce expiry"
+      ],
+      "remaining": [
+        [
+          "Kai",
+          "approve"
+        ]
+      ]
+    },
+    {
+      "changes": [
+        "Remove stale approval deny"
+      ],
+      "remaining": [
+        [
+          "Ben",
+          "edit"
+        ],
+        [
+          "Ben",
+          "edit + approve"
+        ],
+        [
+          "Nia",
+          "edit"
+        ]
+      ]
+    },
+    {
+      "changes": [
+        "Remove old team membership",
+        "Remove stale approval deny"
+      ],
+      "remaining": [
+        [
+          "Nia",
+          "edit"
+        ]
+      ]
+    },
+    {
+      "changes": [
+        "Enforce expiry",
+        "Remove stale approval deny"
+      ],
+      "remaining": [
+        [
+          "Ben",
+          "edit"
+        ],
+        [
+          "Ben",
+          "edit + approve"
+        ]
+      ]
+    },
+    {
+      "changes": [
+        "Remove old team membership",
+        "Enforce expiry",
+        "Remove stale approval deny"
+      ],
+      "remaining": []
+    }
+  ],
+  "note": "The initial configuration retains an old membership, ignores expiry and denies a required action. A conflict can be a consequence of a single excess grant. Counts are checks, not separate incidents."
+}

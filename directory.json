@@ -1,0 +1,26 @@
+{
+  "staff": {
+    "Uma": {"role":"writer","groups":["studio"],"active":true},
+    "Ben": {"role":"reviewer","groups":["alumni","review"],"active":true},
+    "Ira": {"role":"publisher","groups":["publishing"],"active":true},
+    "Nia": {"role":"guest","groups":["visitors"],"active":true},
+    "Sam": {"role":"writer","groups":["studio"],"active":false},
+    "Kai": {"role":"reviewer","groups":["review","visitors"],"active":true}
+  },
+  "roles": {
+    "writer":["read","edit"],
+    "reviewer":["read","approve"],
+    "publisher":["read","release"],
+    "guest":["read"]
+  },
+  "parents": {
+    "studio":["members","editors"],"members":["visitors"],"visitors":[],
+    "review":["members","checks"],"editors":[],"checks":[],
+    "publishing":["members"],"alumni":["legacy"],"legacy":["alumni","studio"]
+  },
+  "grants":{"visitors":["read"],"editors":["edit"],"checks":["approve"],"publishing":["release"],"legacy":[]},
+  "denies":{"Kai":["approve"]},
+  "temporary":[{"name":"Nia","action":"edit","until":"2026-06-01"}],
+  "conflicts":[["edit","approve"],["approve","release"]],
+  "as_of":"2026-07-01"
+}
